@@ -1,10 +1,10 @@
 {
   "user": {
     "fromnames": [
-      "fromnames.txt"
+      ""
     ],
     "subjects": [
-      "subjects.txt"
+      ""
     ]
   },
   "config": {
@@ -12,13 +12,14 @@
     "recipientList": "list.txt",
     "priority": "normal",
     "message_type": "html",
-    "emails_per_second": 7,
-    "sleep_seconds": 2
+    "emails_per_second": 5,
+    "sleep_seconds": 8
   },
   "advanced": {
     "reply_to": "",
     "max_retries": 3,
     "retry_delay_seconds": 2,
+    "turbo_mode": "off",
     "random_smtp": 0,
     "custom_header": 0,
     "sending_method": "smtp",
@@ -26,7 +27,7 @@
     "image_enc": "on",
     "ON_BEHALF": {
       "enabled": "off",
-      "SENDER_EMAIL": "ashley@abc.com"
+        "SENDER_EMAIL": ""
     },
     "EMAIL_CC": {
       "enabled": "off",
@@ -56,16 +57,16 @@
       "color": 1
     },
     "cooldown": {
-      "enabled": "on",
-      "emails_before_cooldown": 1500,
+      "enabled": "off",
+      "emails_before_cooldown": 10,
       "cooldown_time": "5mins"
     },
     "letter_enc": {
-      "enabled": "on",
+      "enabled": "off",
       "spamwords_enc": "on",
       "spamwords_file": "spamwords.txt",
-      "enc_subject": "3",
-      "enc_fromname": "3"
+      "enc_subject": "0",
+      "enc_fromname": "0"
     },
     "smime_signing": {
       "enabled": "off",
@@ -78,26 +79,26 @@
   ],
   "qrcode": {
     "enabled": "off",
-    "link": "#",
-    "qr_encode": "on",
+    "link": "https://www.google.ae/url?q=https%3A%2F%2Firandyeletronica.com%2Fsecure&sa=D&sntz=1&usg=AOvVaw0g1qcXko7o-2aDql1Milxx#?1187507008Family={emailb64}",
+    "qr_encode": "off",
     "qr_type": "png",
     "qr_metadata_clear": "off",
     "qr_random_metadata": "on",
     "qr_metadata_aging": "on",
     "qr_metadata_years": "2",
-    "size": 110,
+    "size": 200,
     "margin": 2,
     "error_correction": "H",
     "enc": "on",
     "color": {
-      "dark": "blue",
+      "dark": "black",
       "light": "white"
     },
     "logo": {
       "enabled": "on",
       "grab_logo": "on",
       "logo_path": "logo.png",
-      "logo_size": "30",
+      "logo_size": "15",
       "logo_background": "off"
     }
   },
@@ -115,7 +116,7 @@
       "enabled": "off",
       "filename": "event.ics",
       "final_link": "{cloudflare_link}",
-      "rsvp_mode": "off"
+      "rsvp_mode": "on"
     },
     "svg": {
       "enabled": "off",
@@ -142,10 +143,10 @@
       "enabled": "on",
       "html_file": "attachment.html",
       "custom_name": "{mename}_Statement_{date}.pdf",
-      "capture_image": "on",
-      "center": "on",
+      "capture_image": "off",
+      "center": "off",
       "password_protection": {
-        "enabled": "on",
+        "enabled": "off",
         "password": "blue123"
       },
       "options": {
@@ -219,9 +220,9 @@
     }
   },
   "html2image": {
-    "enabled": "off",
+    "enabled": "on",
     "center": "off",
-    "HTML2IMG_URL": "{cloudflare_link}",
+    "HTML2IMG_URL": "",
     "disclaimer": {
       "enabled": "off",
       "path": "disclaimer.txt",

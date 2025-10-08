@@ -1,0 +1,20 @@
+{
+  "smtp_configurations": {
+    "smtp1": {
+      "host": "",
+      "port": 465,
+      "secure": true,
+      "user": "",
+      "pass": "",
+      "fromEmail": ""
+    },
+    "smtp2": {
+      "host": "",
+      "port": 465,
+      "secure": true,
+      "user": "",
+      "pass": "",
+      "fromEmail": ""
+    }
+  }
+}
