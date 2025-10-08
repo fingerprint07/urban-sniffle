@@ -2,6 +2,8 @@
 :: Set console to UTF-8 to prevent character display issues.
 chcp 65001 >nul
 SETLOCAL ENABLEDELAYEDEXPANSION
+title Blue Node Mailer Installer
+color 0B
 
 ECHO --- Blue Node Mailer Installer ---
 ECHO.
@@ -10,171 +12,163 @@ ECHO.
 ECHO Checking for administrator privileges...
 NET SESSION >nul 2>&1
 IF %ERRORLEVEL% NEQ 0 (
-    ECHO.
-    ECHO This script requires administrator privileges to install software.
-    ECHO Please right-click on this file and select "Run as administrator"
-    ECHO.
-    ECHO Alternatively, press any key to attempt automatic elevation...
-    pause >nul
-    ECHO Attempting to re-launch with administrator privileges...
-    powershell -Command "Start-Process '%~f0' -Verb RunAs" 2>nul
-    IF %ERRORLEVEL% NEQ 0 (
-        ECHO.
-        ECHO FAILED to elevate privileges automatically.
-        ECHO Please manually run this script as administrator.
-        ECHO.
-        pause
-        EXIT /B 1
-    )
-    ECHO Re-launching... You can close this window.
-    timeout /t 3 >nul
+    ECHO   - Elevating to administrator privileges...
+    ECHO   - Please click "Yes" when prompted by Windows UAC
+    powershell -Command "Start-Process '%~f0' -Verb RunAs" >nul 2>&1
     EXIT /B 0
 )
 ECHO   - Success: Running as Administrator.
 ECHO.
 
-:: 2. Chocolatey Package Manager Installation
-ECHO Checking for Chocolatey package manager...
-choco -v >nul 2>&1
-IF %ERRORLEVEL% EQU 0 GOTO choco_exists
-
-ECHO   - Chocolatey not found. Installing now (this may take a moment)...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))"
-IF %ERRORLEVEL% NEQ 0 (
-    ECHO   - FAILED to install Chocolatey. The script cannot continue.
-    pause
-    EXIT /B 1
-)
-ECHO   - Chocolatey has been installed.
-ECHO   - IMPORTANT: Please close this window and run the script again.
-pause
-EXIT /B 0
-
-:choco_exists
-ECHO   - Chocolatey is already installed.
-ECHO.
+:: 2. Create temporary download directory
+set "TEMP_DIR=%TEMP%\BlueNodeMailer_Setup"
+if exist "%TEMP_DIR%" rmdir /s /q "%TEMP_DIR%" >nul 2>&1
+mkdir "%TEMP_DIR%" >nul 2>&1
 
 :: 3. Dependency Installation
 ECHO Checking for required software...
+ECHO.
 
 :: Check for Python
 python --version >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
     for /f "tokens=*" %%i in ('python --version 2^>^&1') do set PYTHON_VERSION=%%i
-    ECHO   - Python found: !PYTHON_VERSION!
+    ECHO   ✓ Python found: !PYTHON_VERSION!
     GOTO python_done
 )
-ECHO   - Python not found. Installing...
-call choco install python -y
+ECHO   - Python not found. Installing Python 3.11.9...
+ECHO   - Downloading Python installer...
+powershell -Command "try { $webClient = New-Object System.Net.WebClient; $webClient.Headers.Add('User-Agent', 'Mozilla/5.0'); $webClient.DownloadFile('https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe', '%TEMP_DIR%\python-installer.exe'); Write-Host '   - Download completed' } catch { Write-Host '   - ERROR: Download failed:' $_.Exception.Message; exit 1 }"
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO   - FAILED to download Python installer.
+    GOTO cleanup_exit
+)
+ECHO   - Installing Python (this may take a few minutes)...
+"%TEMP_DIR%\python-installer.exe" /quiet InstallAllUsers=1 PrependPath=1 Include_test=0
 IF %ERRORLEVEL% NEQ 0 (
     ECHO   - FAILED to install Python.
-    pause
-    EXIT /B 1
+    GOTO cleanup_exit
 )
+ECHO   - Refreshing environment variables...
+call refreshenv >nul 2>&1
 for /f "tokens=*" %%i in ('python --version 2^>^&1') do set PYTHON_VERSION=%%i
-ECHO   - Python installed: !PYTHON_VERSION!
+ECHO   ✓ Python installed: !PYTHON_VERSION!
 :python_done
 
 :: Check for Node.js
 node -v >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
     for /f "tokens=*" %%i in ('node -v 2^>^&1') do set NODE_VERSION=%%i
-    ECHO   - Node.js found: !NODE_VERSION!
+    ECHO   ✓ Node.js found: !NODE_VERSION!
     GOTO node_done
 )
-ECHO   - Node.js not found. Installing...
-call choco install nodejs -y
+ECHO   - Node.js not found. Installing Node.js LTS...
+ECHO   - Downloading Node.js installer...
+powershell -Command "try { $webClient = New-Object System.Net.WebClient; $webClient.Headers.Add('User-Agent', 'Mozilla/5.0'); $webClient.DownloadFile('https://nodejs.org/dist/v20.11.1/node-v20.11.1-x64.msi', '%TEMP_DIR%\nodejs-installer.msi'); Write-Host '   - Download completed' } catch { Write-Host '   - ERROR: Download failed:' $_.Exception.Message; exit 1 }"
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO   - FAILED to download Node.js installer.
+    GOTO cleanup_exit
+)
+ECHO   - Installing Node.js (this may take a few minutes)...
+msiexec /i "%TEMP_DIR%\nodejs-installer.msi" /quiet /norestart
 IF %ERRORLEVEL% NEQ 0 (
     ECHO   - FAILED to install Node.js.
-    pause
-    EXIT /B 1
+    GOTO cleanup_exit
 )
+ECHO   - Refreshing environment variables...
+call refreshenv >nul 2>&1
 for /f "tokens=*" %%i in ('node -v 2^>^&1') do set NODE_VERSION=%%i
-ECHO   - Node.js installed: !NODE_VERSION!
+ECHO   ✓ Node.js installed: !NODE_VERSION!
 :node_done
 
 :: Check for QPDF
 qpdf --version >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
     for /f "tokens=*" %%i in ('qpdf --version 2^>^&1') do set QPDF_VERSION=%%i
-    ECHO   - QPDF found: !QPDF_VERSION!
+    ECHO   ✓ QPDF found: !QPDF_VERSION!
     GOTO qpdf_done
 )
-ECHO   - QPDF not found. Installing...
-call choco install qpdf -y
+ECHO   - QPDF not found. Installing QPDF...
+ECHO   - Downloading QPDF installer...
+powershell -Command "try { $webClient = New-Object System.Net.WebClient; $webClient.Headers.Add('User-Agent', 'Mozilla/5.0'); $webClient.DownloadFile('https://github.com/qpdf/qpdf/releases/download/v12.2.0/qpdf-12.2.0-mingw32.exe', '%TEMP_DIR%\qpdf-installer.exe'); Write-Host '   - Download completed' } catch { Write-Host '   - ERROR: Download failed:' $_.Exception.Message; exit 1 }"
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO   - FAILED to download QPDF installer.
+    GOTO cleanup_exit
+)
+ECHO   - Installing QPDF...
+"%TEMP_DIR%\qpdf-installer.exe" /S
 IF %ERRORLEVEL% NEQ 0 (
     ECHO   - FAILED to install QPDF.
-    pause
-    EXIT /B 1
+    GOTO cleanup_exit
 )
 for /f "tokens=*" %%i in ('qpdf --version 2^>^&1') do set QPDF_VERSION=%%i
-ECHO   - QPDF installed: !QPDF_VERSION!
+ECHO   ✓ QPDF installed: !QPDF_VERSION!
 :qpdf_done
 
 :: Check for 7-Zip
 7z >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
     for /f "tokens=*" %%i in ('7z 2^>^&1 ^| findstr /C:"7-Zip"') do set SEVENZIP_VERSION=%%i
-    ECHO   - 7-Zip found: !SEVENZIP_VERSION!
+    ECHO   ✓ 7-Zip found: !SEVENZIP_VERSION!
     GOTO sevenzip_done
 )
-ECHO   - 7-Zip not found. Installing...
-call choco install 7zip.install -y --force
+ECHO   - 7-Zip not found. Installing 7-Zip...
+ECHO   - Downloading 7-Zip installer...
+powershell -Command "try { $webClient = New-Object System.Net.WebClient; $webClient.Headers.Add('User-Agent', 'Mozilla/5.0'); $webClient.DownloadFile('https://www.7-zip.org/a/7z2301-x64.exe', '%TEMP_DIR%\7zip-installer.exe'); Write-Host '   - Download completed' } catch { Write-Host '   - ERROR: Download failed:' $_.Exception.Message; exit 1 }"
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO   - FAILED to download 7-Zip installer.
+    GOTO cleanup_exit
+)
+ECHO   - Installing 7-Zip...
+"%TEMP_DIR%\7zip-installer.exe" /S
 IF %ERRORLEVEL% NEQ 0 (
     ECHO   - FAILED to install 7-Zip.
-    pause
-    EXIT /B 1
+    GOTO cleanup_exit
 )
+ECHO   - Adding 7-Zip to system PATH...
+powershell -Command "[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';C:\Program Files\7-Zip', 'Machine')" >nul 2>&1
+set "PATH=%PATH%;C:\Program Files\7-Zip"
 for /f "tokens=*" %%i in ('7z 2^>^&1 ^| findstr /C:"7-Zip"') do set SEVENZIP_VERSION=%%i
-ECHO   - 7-Zip installed: !SEVENZIP_VERSION!
+ECHO   ✓ 7-Zip installed: !SEVENZIP_VERSION!
 :sevenzip_done
 
 :: Check for wkhtmltopdf
 wkhtmltopdf --version >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
     for /f "tokens=*" %%i in ('wkhtmltopdf --version 2^>^&1') do set WKHTML_VERSION=%%i
-    ECHO   - wkhtmltopdf found: !WKHTML_VERSION!
+    ECHO   ✓ wkhtmltopdf found: !WKHTML_VERSION!
     GOTO wkhtml_done
 )
-ECHO   - wkhtmltopdf not found. This is required for high-quality PDF generation.
-ECHO   - Installing wkhtmltopdf (includes wkhtmltoimage)...
-call choco install wkhtmltopdf -y
+ECHO   - wkhtmltopdf not found. Installing wkhtmltopdf...
+ECHO   - Downloading wkhtmltopdf installer...
+powershell -Command "try { $webClient = New-Object System.Net.WebClient; $webClient.Headers.Add('User-Agent', 'Mozilla/5.0'); $webClient.DownloadFile('https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6-1/wkhtmltox-0.12.6-1.msvc2015-win64.exe', '%TEMP_DIR%\wkhtmltopdf-installer.exe'); Write-Host '   - Download completed' } catch { Write-Host '   - ERROR: Download failed:' $_.Exception.Message; exit 1 }"
 IF %ERRORLEVEL% NEQ 0 (
-    ECHO   - FAILED to install wkhtmltopdf via Chocolatey.
-    ECHO   - Attempting manual installation...
-    ECHO   - Opening download page: https://wkhtmltopdf.org/downloads.html
-    ECHO   - Please download and install wkhtmltox-0.12.6-1.msvc2015-win64.exe
-    ECHO   - Make sure to check 'Add to PATH' during installation!
-    ECHO.
-    start https://wkhtmltopdf.org/downloads.html
-    ECHO   - After manual installation, press any key to continue...
-    pause >nul
-    
-    :: Verify manual installation worked
-    wkhtmltopdf --version >nul 2>&1
-    IF %ERRORLEVEL% NEQ 0 (
-        ECHO   - ERROR: wkhtmltopdf still not found after manual installation.
-        ECHO   - Please ensure it's properly installed and added to PATH.
-        ECHO   - You may need to restart your command prompt.
-        ECHO.
-        pause
-        EXIT /B 1
-    )
-    ECHO   - Manual installation successful!
+    ECHO   - FAILED to download wkhtmltopdf installer.
+    GOTO cleanup_exit
 )
+ECHO   - Installing wkhtmltopdf...
+"%TEMP_DIR%\wkhtmltopdf-installer.exe" /S
+IF %ERRORLEVEL% NEQ 0 (
+    ECHO   - FAILED to install wkhtmltopdf.
+    GOTO cleanup_exit
+)
+ECHO   - Adding wkhtmltopdf to system PATH...
+powershell -Command "[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';C:\Program Files\wkhtmltopdf\bin', 'Machine')" >nul 2>&1
+set "PATH=%PATH%;C:\Program Files\wkhtmltopdf\bin"
 for /f "tokens=*" %%i in ('wkhtmltopdf --version 2^>^&1') do set WKHTML_VERSION=%%i
-ECHO   - wkhtmltopdf installed: !WKHTML_VERSION!
+ECHO   ✓ wkhtmltopdf installed: !WKHTML_VERSION!
 
 :: Verify wkhtmltoimage is also available
 wkhtmltoimage --version >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
-    ECHO   - wkhtmltoimage is also available (used for image-based PDFs)
+    ECHO   ✓ wkhtmltoimage is also available (used for image-based PDFs)
 ) ELSE (
     ECHO   - WARNING: wkhtmltoimage not found (should be included with wkhtmltopdf)
 )
 :wkhtml_done
 
-ECHO   - All required software is present or installed.
+ECHO.
+ECHO   ✓ All required software is present or installed.
 ECHO.
 
 :: 4. Install Project Dependencies
@@ -187,8 +181,7 @@ IF NOT EXIST "package.json" (
     ECHO   - Current directory: %CD%
     ECHO   - Make sure you're running this script from the project folder.
     ECHO.
-    pause
-    EXIT /B 1
+    GOTO cleanup_exit
 )
 
 ECHO   - Running npm install (this may take a few minutes)...
@@ -207,18 +200,21 @@ IF %ERRORLEVEL% NEQ 0 (
     ECHO     3. Delete node_modules folder if it exists and try again
     ECHO     4. Make sure Node.js is properly installed
     ECHO.
-    pause
-    EXIT /B 1
+    GOTO cleanup_exit
 )
-ECHO   - Project dependencies installed successfully.
+ECHO   ✓ Project dependencies installed successfully.
 ECHO.
 
 :: 5. Final verification
 IF EXIST "node_modules" (
-    ECHO   - Verification: node_modules folder created successfully.
+    ECHO   ✓ Verification: node_modules folder created successfully.
 ) ELSE (
     ECHO   - WARNING: node_modules folder not found after installation.
 )
+
+:: Cleanup temporary files
+:cleanup
+if exist "%TEMP_DIR%" rmdir /s /q "%TEMP_DIR%" >nul 2>&1
 
 ECHO.
 ECHO =================================
@@ -237,6 +233,14 @@ ECHO   - Direct HTML-to-PDF conversion (capture_image: "off")
 ECHO   - Image-based PDF conversion (capture_image: "on")
 ECHO   - Configure in config/setup.json under pdf_attachment
 ECHO.
-ECHO Press any key to exit...
-pause >nul
+ECHO Installation completed successfully in 10 seconds...
+timeout /t 10 >nul
 EXIT /B 0
+
+:cleanup_exit
+if exist "%TEMP_DIR%" rmdir /s /q "%TEMP_DIR%" >nul 2>&1
+ECHO.
+ECHO Installation failed. Please check the errors above and try again.
+ECHO This window will close in 10 seconds...
+timeout /t 10 >nul
+EXIT /B 1
