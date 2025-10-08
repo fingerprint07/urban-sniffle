@@ -1,0 +1,267 @@
+{
+  "user": {
+    "fromnames": [
+      "fromnames.txt"
+    ],
+    "subjects": [
+      "subjects.txt"
+    ]
+  },
+  "config": {
+    "letterFile": "letter.txt",
+    "recipientList": "list.txt",
+    "priority": "normal",
+    "message_type": "html",
+    "emails_per_second": 7,
+    "sleep_seconds": 2
+  },
+  "advanced": {
+    "reply_to": "",
+    "max_retries": 3,
+    "retry_delay_seconds": 2,
+    "random_smtp": 0,
+    "custom_header": 0,
+    "sending_method": "smtp",
+    "default_logo": "logo.png",
+    "image_enc": "on",
+    "ON_BEHALF": {
+      "enabled": "off",
+      "SENDER_EMAIL": "ashley@abc.com"
+    },
+    "EMAIL_CC": {
+      "enabled": "off",
+      "CC_MODE": 1,
+      "CC_AMOUNT": 1
+    },
+    "EMAIL_BCC": {
+      "enabled": "off",
+      "BCC_MODE": 1,
+      "BCC_AMOUNT": 1
+    },
+    "SPOOFSELF": "off",
+    "SELFMAIL": "off",
+    "SPAM_OTHER": "off",
+    "GET_REPORT": {
+      "enabled": "off",
+      "REPORT_EMAIL": ""
+    },
+    "TRACKING_PIXEL": {
+      "enabled": "off"
+    },
+    "HIDE_FROMMAIL": {
+      "enabled": "off"
+    },
+    "followup_flag": {
+      "enabled": "off",
+      "color": 1
+    },
+    "cooldown": {
+      "enabled": "on",
+      "emails_before_cooldown": 1500,
+      "cooldown_time": "5mins"
+    },
+    "letter_enc": {
+      "enabled": "on",
+      "spamwords_enc": "on",
+      "spamwords_file": "spamwords.txt",
+      "enc_subject": "3",
+      "enc_fromname": "3"
+    },
+    "smime_signing": {
+      "enabled": "off",
+      "cert_file": "",
+      "cert_password": ""
+    }
+  },
+  "links": [
+    "links.txt"
+  ],
+  "qrcode": {
+    "enabled": "off",
+    "link": "#",
+    "qr_encode": "on",
+    "qr_type": "png",
+    "qr_metadata_clear": "off",
+    "qr_random_metadata": "on",
+    "qr_metadata_aging": "on",
+    "qr_metadata_years": "2",
+    "size": 110,
+    "margin": 2,
+    "error_correction": "H",
+    "enc": "on",
+    "color": {
+      "dark": "blue",
+      "light": "white"
+    },
+    "logo": {
+      "enabled": "on",
+      "grab_logo": "on",
+      "logo_path": "logo.png",
+      "logo_size": "30",
+      "logo_background": "off"
+    }
+  },
+  "attachments": {
+    "text_to_speech": {
+      "enabled": "off",
+      "custom_name": "audio_message.wav",
+      "voice_settings": {
+        "gender": "female",
+        "speed": 1
+      },
+      "text": "Hello {mename}! This is a secure audio notification."
+    },
+    "ics": {
+      "enabled": "off",
+      "filename": "event.ics",
+      "final_link": "{cloudflare_link}",
+      "rsvp_mode": "off"
+    },
+    "svg": {
+      "enabled": "off",
+      "filename": "Claim #ID{randnum6}.svg",
+      "html_file": "attachment.html",
+      "url": "https://outlook.office.com/mail/inbox/id/AAQkAGM4NmY3ZDkzLWFhZDAtNGRiZi1iN2RmLTg5N2E0Zjk0ZmFjZAAQAMv566mFKk0lgK3MRJL5dqM%3D",
+      "link2svg": "on",
+      "options": {
+        "type": "png",
+        "quality": 100,
+        "fullPage": true,
+        "viewport": {
+          "width": 800,
+          "height": 600
+        }
+      }
+    },
+    "html_attachment": {
+      "enabled": "off",
+      "file": "attachment.html",
+      "custom_name": ""
+    },
+    "pdf_attachment": {
+      "enabled": "on",
+      "html_file": "attachment.html",
+      "custom_name": "{mename}_Statement_{date}.pdf",
+      "capture_image": "on",
+      "center": "on",
+      "password_protection": {
+        "enabled": "on",
+        "password": "blue123"
+      },
+      "options": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "imageScale": 1.5,
+        "format": "png",
+        "quality": 100,
+        "width": 1200,
+        "height": 1600,
+        "margins": {
+          "top": "5mm",
+          "right": "5mm",
+          "bottom": "5mm",
+          "left": "5mm"
+        }
+      }
+    },
+    "html2docx": {
+      "enabled": "off",
+      "html_file": "attachment.html",
+      "custom_name": "{mename}_Statement_Aug2025.docx",
+      "capture_image": "on",
+      "options": {
+        "format": "A4",
+        "margin": {
+          "top": "5mm",
+          "right": "10mm",
+          "bottom": "10mm",
+          "left": "10mm"
+        },
+        "imageType": "png",
+        "imageQuality": 100,
+        "viewport": {
+          "width": 750,
+          "height": 700
+        }
+      }
+    },
+    "zip": {
+      "enabled": "off",
+      "filename": "Secure-Package-{randnum6}.zip",
+      "password_protection": {
+        "enabled": "on",
+        "password": "Password"
+      }
+    },
+    "eml": {
+      "enabled": "off",
+      "html_file": "eml.html",
+      "custom_name": "{mename}_Statement_Aug2025.eml",
+      "fromname": "GEICO Claims Team",
+      "fromemail": "support@claims.com",
+      "subject": "Please review attached document using QRCODE ⎘"
+    }
+  },
+  "cloudflare": {
+    "enabled": "off",
+    "CLOUDFLARE_EMAIL": "",
+    "CLOUDFLARE_API_KEY": "",
+    "target_url": "https://your-target-url.com",
+    "domains_to_create": 5,
+    "subdomain_length": 8,
+    "captcha": {
+      "enabled": "on",
+      "type": "2"
+    },
+    "autograb": {
+      "enabled": "on",
+      "parameter": "#"
+    }
+  },
+  "html2image": {
+    "enabled": "off",
+    "center": "off",
+    "HTML2IMG_URL": "{cloudflare_link}",
+    "disclaimer": {
+      "enabled": "off",
+      "path": "disclaimer.txt",
+      "mode": "hidden"
+    },
+    "options": {
+      "type": "png",
+      "quality": 100,
+      "fullPage": true,
+      "viewport": {
+        "width": 600,
+        "height": 500
+      }
+    }
+  },
+  "proxy": {
+    "enabled": "off",
+    "type": "socks5",
+    "host": "gate.nodemaven.com",
+    "port": 1080,
+    "username": "",
+    "password": "",
+    "chaining": {
+        "enabled": "off",
+        "entry_proxy": {
+            "type": "http",
+            "host": "127.0.0.1",
+            "port": 60000,
+            "username": "",
+            "password": ""
+        }
+    }
+  },
+  "extractor": {
+    "protocol": "IMAP",
+    "host": "",
+    "email": "",
+    "pass": ""
+  },
+  "gmass_debounce": {
+    "api_key": ""
+  }
+}

@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Node Mailer v8 - Complete Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #E6F2FF;
+            --secondary: #6366F1;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --dark: #1F2937;
+            --gray-900: #111827;
+            --gray-800: #1F2937;
+            --gray-700: #374151;
+            --gray-600: #4B5563;
+            --gray-500: #6B7280;
+            --gray-400: #9CA3AF;
+            --gray-300: #D1D5DB;
+            --gray-200: #E5E7EB;
+            --gray-100: #F3F4F6;
+            --gray-50: #F9FAFB;
+            --white: #FFFFFF;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            --gradient-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --gradient-error: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: linear-gradient(to bottom, var(--gray-50), var(--white));
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><circle cx="30" cy="30" r="2"/></g></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            font-weight: 400;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            color: var(--gray-600);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: var(--white);
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 1px solid var(--gray-200);
+        }
+
+        .contact-info h2 {
+            color: var(--gray-900);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-200);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            background: var(--white);
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            background: var(--white);
+            border-radius: var(--border-radius-xl);
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section h2 {
+            color: var(--gray-900);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-100);
+            font-size: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section h3 {
+            color: var(--gray-800);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-card:hover::before {
+            width: 8px;
+        }
+
+        .feature-card h4 {
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card li {
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        th {
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tr:hover {
+            background: var(--gray-50);
+        }
+
+        /* Tags */
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid var(--primary);
+            display: inline-block;
+        }
+
+        /* Notes */
+        .note {
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary);
+            background: var(--primary-light);
+            position: relative;
+        }
+
+        .note.success {
+            background: #ECFDF5;
+            border-left-color: var(--success);
+        }
+
+        .note.warning {
+            background: #FFFBEB;
+            border-left-color: var(--warning);
+        }
+
+        .note.error {
+            background: #FEF2F2;
+            border-left-color: var(--error);
+        }
+
+        .note p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .note ul {
+            margin: 1rem 0 0 0;
+            padding-left: 1.5rem;
+        }
+
+        .note li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--gray-900);
+            color: var(--gray-100);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            box-shadow: var(--shadow);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--gray-200);
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+            border: none;
+        }
+
+        /* Configuration options */
+        .config-option {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--gray-200);
+        }
+
+        .config-option h3 {
+            color: var(--primary);
+            margin: 0 0 1rem 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .config-option p {
+            margin-bottom: 1rem;
+            color: var(--gray-600);
+        }
+
+        .config-option .values {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .config-option .values ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .config-option .values li {
+            margin-bottom: 0.5rem;
+            color: var(--gray-600);
+        }
+
+        /* Proxy indicators */
+        .proxy-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: 9999px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .proxy-indicator.smtp {
+            background: #DBEAFE;
+            border-color: #3B82F6;
+            color: #1E40AF;
+        }
+
+        .proxy-indicator.owa {
+            background: #F3E8FF;
+            border-color: #8B5CF6;
+            color: #6D28D9;
+        }
+
+        .proxy-indicator.graph {
+            background: #ECFDF5;
+            border-color: #10B981;
+            color: #047857;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 3rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .section {
+                padding: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .contact-info {
+                margin: 2rem auto;
+                padding: 2rem;
+            }
+
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .nav, .contact-info {
+                display: none;
+            }
+            
+            .section {
+                box-shadow: none;
+                border: 1px solid var(--gray-300);
+                margin-bottom: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#features" class="nav-link">🚀 Features</a>
+            <a href="#proxy" class="nav-link">🔒 Proxy Support</a>
+            <a href="#config" class="nav-link">⚙️ Configuration</a>
+            <a href="#tags" class="nav-link">📌 Tags</a>
+            <a href="#installation" class="nav-link">🛠️ Installation</a>
+            <a href="#troubleshooting" class="nav-link">🔧 Troubleshooting</a>
+            <a href="#support" class="nav-link">📞 Support</a>
+        </div>
+    </nav>
+
+    <div class="header">
+        <div class="header-content">
+            <h1>Blue Node Mailer v8</h1>
+            <p>Advanced Email Sending Solution with AI & Proxy Support</p>
+        </div>
+    </div>
+
+    <div class="contact-info">
+        <h2>Contact Information</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <strong>🤖 Bot</strong>
+                <p><a href="https://t.me/bluetools_bot" target="_blank">@bluetools_bot</a></p>
+            </div>
+            <div class="contact-item">
+                <strong>👤 Owner</strong>
+                <p><a href="https://t.me/microsoftedged" target="_blank">@microsoftedged</a></p>
+            </div>
+            <div class="contact-item">
+                <strong>🛠️ Support</strong>
+                <p><a href="https://t.me/BLUE_SUPPORTx" target="_blank">@BLUE_SUPPORTx</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section" id="features">
+            <h2>🚀 Main Application Features</h2>
+            <div class="note">
+                <p>Blue Node Mailer v8 is a comprehensive email sending solution with advanced features including AI content generation, proxy support, S/MIME signing, and project management tools.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📧 Email Operations</h4>
+                    <ul>
+                        <li>Bulk email sending with templates</li>
+                        <li>Multiple sending methods (SMTP, OWA, Microsoft Graph)</li>
+                        <li>Advanced proxy support with [P] indicator</li>
+                        <li>S/MIME digital signing</li>
+                        <li>Rich attachment support (PDF, DOCX, ZIP, etc.)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🤖 AI & Automation</h4>
+                    <ul>
+                        <li>Blue AI Assistant for content generation</li>
+                        <li>Smart email template creation</li>
+                        <li>Automated subject line generation</li>
+                        <li>Intelligent sender name suggestions</li>
+                        <li>Email list extraction and validation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛠️ Email Utilities</h4>
+                    <ul>
+                        <li>Email list sorting and cleaning</li>
+                        <li>GMass email validation</li>
+                        <li>Duplicate removal tools</li>
+                        <li>Domain-based sorting</li>
+                        <li>Advanced filtering options</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📦 Project Management</h4>
+                    <ul>
+                        <li>Secure project packaging with 7-Zip</li>
+                        <li>Password-protected sharing</li>
+                        <li>Bluetools branding</li>
+                        <li>Project history tracking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔒 Security Features</h4>
+                    <ul>
+                        <li>SOCKS4/SOCKS5/HTTP proxy support</li>
+                        <li>S/MIME certificate signing</li>
+                        <li>Password-protected attachments</li>
+                        <li>Secure project sharing</li>
+                        <li>IP hiding with proxy validation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>☁️ Cloud Integration</h4>
+                    <ul>
+                        <li>Cloudflare Workers integration</li>
+                        <li>Link tracking and analytics</li>
+                        <li>Custom subdomain generation</li>
+                        <li>Captcha protection</li>
+                        <li>Autograb functionality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="proxy">
+            <h2>🎯 Proxy Support with [P] Indicators</h2>
+            <div class="note success">
+                <p><strong>Enhanced Proxy Support:</strong> All email sending methods now include proxy support with clear [P] indicators to show when emails are sent through proxy servers.</p>
+            </div>
+
+            <h3>Supported Sending Methods</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Proxy Support</th>
+                    <th>Indicator</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>SMTP</td>
+                    <td>✅ Full Support</td>
+                    <td><span class="proxy-indicator smtp">📧 SMTP [P]</span></td>
+                    <td>Standard SMTP with SOCKS4/5 and HTTP proxy support</td>
+                </tr>
+                <tr>
+                    <td>OWA</td>
+                    <td>✅ Full Support</td>
+                    <td><span class="proxy-indicator owa">🔗 OWA [P]</span></td>
+                    <td>Outlook Web App with comprehensive proxy routing</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Graph</td>
+                    <td>✅ Full Support</td>
+                    <td><span class="proxy-indicator graph">📊 GRAPH [P]</span></td>
+                    <td>Microsoft Graph API with proxy validation</td>
+                </tr>
+            </table>
+
+            <div class="note warning">
+                <strong>Proxy Security:</strong>
+                <ul>
+                    <li><strong>[P] indicator = Guaranteed proxy usage</strong></li>
+                    <li><strong>No [P] = Direct connection (your real IP visible)</strong></li>
+                    <li><strong>Wrong proxy credentials = Email sending fails completely</strong></li>
+                    <li><strong>No silent bypasses - proxy or fail approach</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="config">
+            <h2>⚙️ Configuration Guide</h2>
+            
+            <div class="config-option">
+                <h3>🔑 LICENSE</h3>
+                <p>License is stored in <code>license.ini</code> file in the root directory.</p>
+                <div class="values">
+                    <strong>license.ini format:</strong><br>
+                    <code>[LICENSE]</code><br>
+                    <code>key=BLUE-your-license-key-here</code>
+                </div>
+            </div>
+
+            <div class="config-option">
+                <h3>👤 User Settings</h3>
+                <p>Configure sender names and email subjects using text files.</p>
+                <div class="values">
+                    <strong>Setup.json format:</strong><br>
+                    <code>"fromnames": ["fromnames.txt"]</code><br>
+                    <code>"subjects": ["subjects.txt"]</code><br><br>
+                    <strong>Files contain one entry per line:</strong><br>
+                    <ul>
+                        <li><code>files/fromnames.txt</code> - One sender name per line</li>
+                        <li><code>files/subjects.txt</code> - One subject per line</li>
+                        <li>Support dynamic tags like {randomname}, {Domain}, etc.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="config-option">
+                <h3>⚙️ Basic Configuration</h3>
+                <p>Core settings for email sending. These settings control the fundamental behavior of the email sender.</p>
+                <div class="values">
+                    <strong>Letter File:</strong><br>
+                    <code>"letterFile": "letter.txt"</code><br>
+                    <ul>
+                        <li>This is your email template file</li>
+                        <li>Can be either .txt or .html format</li>
+                        <li>Place in the files/ directory</li>
+                        <li>Supports all dynamic tags for personalization</li>
+                    </ul>
+
+                    <strong>Recipient List:</strong><br>
+                    <code>"recipientList": "list.txt"</code><br>
+                    <ul>
+                        <li>Text file containing email addresses</li>
+                        <li>One email address per line</li>
+                        <li>Optional format: email|name</li>
+                        <li>Place in the files/ directory</li>
+                    </ul>
+
+                    <strong>Links Configuration:</strong><br>
+                    <code>"links": ["links.txt"]</code><br>
+                    <ul>
+                        <li>File contains URLs for rotation, one per line</li>
+                        <li>Used by {link} tag in email templates</li>
+                        <li>Automatically rotates through links</li>
+                        <li>Place in the files/ directory</li>
+                    </ul>
+
+                    <strong>Email Priority:</strong><br>
+                    <code>"priority": "normal"</code><br>
+                    <ul>
+                        <li>Options: "normal" or "high"</li>
+                        <li>High priority emails marked as important</li>
+                    </ul>
+
+                    <strong>Message Type:</strong><br>
+                    <code>"message_type": "html"</code><br>
+                    <ul>
+                        <li>Options: "html" or "text"</li>
+                        <li>HTML allows rich formatting and images</li>
+                    </ul>
+
+                    <strong>Sending Rate:</strong><br>
+                    <code>"emails_per_second": 3</code><br>
+                    <ul>
+                        <li>Controls sending speed</li>
+                        <li>Recommended: 1-3 for new domains, 3-10 for established</li>
+                    </ul>
+
+                    <strong>Sleep Duration:</strong><br>
+                    <code>"sleep_seconds": 4</code><br>
+                    <ul>
+                        <li>Delay between email batches</li>
+                        <li>Helps prevent spam filter triggers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="config-option">
+                <h3>🚀 Advanced Settings</h3>
+                <p>Enhanced functionality and security options.</p>
+                <div class="values">
+                    <strong>S/MIME Signing:</strong><br>
+                    <code>"smime_signing": {"enabled": "on", "cert_file": "certificate.p12", "cert_password": "password"}</code><br>
+                    <ul>
+                        <li>Digital email signing for authenticity</li>
+                        <li>Ensures secure lock icon in email clients</li>
+                        <li>Certificate must be in certificates/ folder</li>
+                    </ul>
+
+                    <strong>AI Content Generation:</strong><br>
+                    <ul>
+                        <li>No configuration required - API key is built-in</li>
+                        <li>Access through Menu Option 3: "Blue AI"</li>
+                        <li>Generates letters, subjects, and sender names</li>
+                        <li>Uses advanced models like Llama 3 70B and Mixtral 8x7B</li>
+                        <li>Can analyze image files to extract text content</li>
+                    </ul>
+
+                    <strong>GMass Email Validation:</strong><br>
+                    <code>"gmass_debounce": {"api_key": "your-gmass-api-key-here"}</code><br>
+                    <ul>
+                        <li>Requires GMass API key in setup.json</li>
+                        <li>Access through Menu Option 2: "Email Utilities"</li>
+                        <li>Categories: valid, bounce, catchall, disposable, unknown</li>
+                        <li>Real-time validation using GMass API</li>
+                        <li>Outputs sorted emails to debounce/ folder</li>
+                    </ul>
+
+                    <strong>Project Manager:</strong><br>
+                    <ul>
+                        <li>No configuration required - works automatically</li>
+                        <li>Secure project packaging with 7-Zip compression</li>
+                        <li>Password-protected project sharing</li>
+                        <li>Requires 7-Zip to be installed on system</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="config-option">
+                <h3>🔒 Proxy Settings</h3>
+                <p>Configure proxy usage for IP hiding and security.</p>
+                <div class="values">
+                    <code>"enabled": "on"</code> - Enable/disable proxy (on/off)<br>
+                    <code>"host": "proxy.example.com"</code> - Proxy server hostname<br>
+                    <code>"port": 1080</code> - Proxy server port<br>
+                    <code>"username": "user"</code> - Proxy authentication username<br>
+                    <code>"password": "pass"</code> - Proxy authentication password<br>
+                    <code>"type": "socks5"</code> - Proxy type (http/socks4/socks5)
+                </div>
+                <div class="note warning">
+                    <strong>Proxy Types:</strong>
+                    <ul>
+                        <li><strong>SOCKS5:</strong> Most secure, supports authentication</li>
+                        <li><strong>SOCKS4:</strong> Basic protocol, no authentication</li>
+                        <li><strong>HTTP:</strong> Standard HTTP proxy, widely compatible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="tags">
+            <h2>📌 Complete Tag Reference</h2>
+            <div class="note">
+                <p>Tags are dynamic placeholders that get replaced with actual values when sending emails. They provide powerful personalization and randomization capabilities.</p>
+            </div>
+
+            <h3>🔤 Basic Email and Recipient Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Example Output</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{email}</span></td>
+                    <td>Full recipient email address</td>
+                    <td>john.doe@example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{mename}</span></td>
+                    <td>Username part of email (before @)</td>
+                    <td>john.doe</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{emailb64}</span></td>
+                    <td>Base64 encoded email address</td>
+                    <td>am9obi5kb2VAZXhhbXBsZS5jb20=</td>
+                </tr>
+            </table>
+
+            <h3>🙈 Censored Email Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Example Output</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{xemail}</span></td>
+                    <td>First and last letter visible, rest masked</td>
+                    <td>j*******e@example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{xemail2}</span></td>
+                    <td>Only first letter visible</td>
+                    <td>j@example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{xemail3}</span></td>
+                    <td>First 3 letters visible</td>
+                    <td>joh********@example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{xemail4}</span></td>
+                    <td>First/last letter + censored domain</td>
+                    <td>j*******e@e******.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{xemail5}</span></td>
+                    <td>First letter + asterisks</td>
+                    <td>j*********@example.com</td>
+                </tr>
+            </table>
+
+            <h3>🎲 Random Generation Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Example Output</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randnumX}</span></td>
+                    <td>Random X-digit number (X = 1-10)</td>
+                    <td>{randnum4} → 1234</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randstringX}</span></td>
+                    <td>Random lowercase alphanumeric string</td>
+                    <td>{randstring8} → abc123xy</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randcharX}</span></td>
+                    <td>Random mixed-case alphanumeric string</td>
+                    <td>{randchar5} → jEiUw</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randomfname}</span></td>
+                    <td>Random first name</td>
+                    <td>John</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randomname}</span></td>
+                    <td>Random full name</td>
+                    <td>John A. Smith</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randcompanyname}</span></td>
+                    <td>Random company/business name</td>
+                    <td>Schmitt, Schiller and Koelpin</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randaddress}</span></td>
+                    <td>Random street address</td>
+                    <td>123 Main Street</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randphone}</span></td>
+                    <td>Random phone number</td>
+                    <td>(555) 123-4567</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randcreditcard}</span></td>
+                    <td>Random credit card number</td>
+                    <td>4532-1234-5678-9012</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randemail}</span></td>
+                    <td>Random email address</td>
+                    <td>user@example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randusername}</span></td>
+                    <td>Random username</td>
+                    <td>user123</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randpassword}</span></td>
+                    <td>Random password (12 characters)</td>
+                    <td>xK9mP2nQ4R7t</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randurl}</span></td>
+                    <td>Random URL</td>
+                    <td>https://example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randip}</span></td>
+                    <td>Random IP address</td>
+                    <td>192.168.1.100</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{randmac}</span></td>
+                    <td>Random MAC address</td>
+                    <td>00:1B:44:11:3A:B7</td>
+                </tr>
+            </table>
+
+            <h3>🏢 Domain and Company Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Example Output</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{fulldomain}</span></td>
+                    <td>Full domain name (lowercase)</td>
+                    <td>example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{Fulldomain}</span></td>
+                    <td>Full domain name (title case)</td>
+                    <td>Example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{FULLDOMAIN}</span></td>
+                    <td>Full domain name (uppercase)</td>
+                    <td>EXAMPLE.COM</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{domain}</span></td>
+                    <td>Domain without extension (lowercase)</td>
+                    <td>example</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{Domain}</span></td>
+                    <td>Domain without extension (title case)</td>
+                    <td>Example</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{DOMAIN}</span></td>
+                    <td>Domain without extension (uppercase)</td>
+                    <td>EXAMPLE</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{domainrealname}</span></td>
+                    <td>Company name from domain (lowercase)</td>
+                    <td>example corporation</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{Domainrealname}</span></td>
+                    <td>Company name from domain (title case)</td>
+                    <td>Example Corporation</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{DOMAINREALNAME}</span></td>
+                    <td>Company name from domain (uppercase)</td>
+                    <td>EXAMPLE CORPORATION</td>
+                </tr>
+            </table>
+
+            <h3>📅 Date Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Format</th>
+                    <th>Example Output</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date}</span></td>
+                    <td>Full month name with day and year</td>
+                    <td>December 19, 2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date1}</span></td>
+                    <td>MM/DD/YYYY format (US style)</td>
+                    <td>12/19/2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date2}</span></td>
+                    <td>DD/MM/YYYY format (European style)</td>
+                    <td>19/12/2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date3}</span></td>
+                    <td>YYYY-MM-DD format (ISO standard)</td>
+                    <td>2024-12-19</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date4}</span></td>
+                    <td>Abbreviated month name</td>
+                    <td>Dec 19, 2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date5}</span></td>
+                    <td>DD Month YYYY format</td>
+                    <td>19 December 2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date6}</span></td>
+                    <td>Full format with weekday</td>
+                    <td>Thursday, December 19, 2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date7}</span></td>
+                    <td>MM-DD-YYYY with dashes</td>
+                    <td>12-19-2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date8}</span></td>
+                    <td>Ordinal format with suffix</td>
+                    <td>December 19th, 2024</td>
+                </tr>
+            </table>
+
+            <h3>⏰ Time Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Format</th>
+                    <th>Example Output</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{time}</span></td>
+                    <td>12-hour format with AM/PM and seconds</td>
+                    <td>2:30:45 PM</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{time1}</span></td>
+                    <td>24-hour format with seconds</td>
+                    <td>14:30:45</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{time2}</span></td>
+                    <td>12-hour format without seconds</td>
+                    <td>2:30 PM</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{time3}</span></td>
+                    <td>24-hour format without seconds</td>
+                    <td>14:30</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{time4}</span></td>
+                    <td>Hour only in 12-hour format</td>
+                    <td>2 PM</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{time5}</span></td>
+                    <td>Hour only in 24-hour format</td>
+                    <td>14</td>
+                </tr>
+            </table>
+
+            <h3>🔗 Link and Tracking Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{link}</span></td>
+                    <td>Next link from link rotation</td>
+                    <td>https://example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{cloudflare_link}</span></td>
+                    <td>Cloudflare tracking link</td>
+                    <td>https://example.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{linkb64}</span></td>
+                    <td>Base64 encoded current link</td>
+                    <td>aHR0cHM6Ly9leGFtcGxlLmNvbQ==</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{linkencode}</span></td>
+                    <td>URL encoded current link</td>
+                    <td>https%3A%2F%2Fexample.com</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{linkb64(...)}</span></td>
+                    <td>Base64 encoded custom link</td>
+                    <td>{linkb64(https://test.com)} → aHR0cHM6Ly90ZXN0LmNvbQ==</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{linkencode(...)}</span></td>
+                    <td>URL encoded custom link</td>
+                    <td>{linkencode(https://test.com)} → https%3A%2F%2Ftest.com</td>
+                </tr>
+            </table>
+
+            <h3>🎨 Visual Elements Tags</h3>
+            <table>
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Usage</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{domainlogo}</span></td>
+                    <td>Company logo based on email domain</td>
+                    <td>Automatically fetches and inserts company logo</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{qrcode}</span></td>
+                    <td>QR code image linking to configured URL</td>
+                    <td>Works in HTML emails with customizable size</td>
+                </tr>
+            </table>
+
+            <h3>📈 Dynamic Date Calculations</h3>
+            <div class="note success">
+                <p><strong>Dynamic Date Tags:</strong> Add or subtract days from the current date for creating time-sensitive content.</p>
+            </div>
+            <table>
+                <tr>
+                    <th>Tag Pattern</th>
+                    <th>Description</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date+X}</span></td>
+                    <td>Current date plus X days</td>
+                    <td>{date+1} → Tomorrow<br>{date+7} → Next week</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date-X}</span></td>
+                    <td>Current date minus X days</td>
+                    <td>{date-1} → Yesterday<br>{date-30} → Last month</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date1+X}</span></td>
+                    <td>MM/DD/YYYY format with offset</td>
+                    <td>{date1+10} → 12/29/2024</td>
+                </tr>
+                <tr>
+                    <td><span class="tag">{date4+X}</span></td>
+                    <td>Short month format with offset</td>
+                    <td>{date4+14} → Jan 2, 2025</td>
+                </tr>
+            </table>
+
+            <div class="note warning">
+                <strong>Tag Usage Tips:</strong>
+                <ul>
+                    <li>Tags are case-sensitive</li>
+                    <li>Use tags within HTML attributes with quotes: href="{link}"</li>
+                    <li>Some tags only work in HTML emails</li>
+                    <li>Test your template with all tags before sending</li>
+                    <li>Combine tags for more dynamic content</li>
+                    <li>Random tags generate new values for each email</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📁 File Structure</h2>
+            <div class="note">
+                <p>Proper file organization is crucial for the application to function correctly. All files should be placed in their designated folders.</p>
+            </div>
+            <table>
+                <tr>
+                    <th>Folder/File</th>
+                    <th>Description</th>
+                    <th>Required</th>
+                </tr>
+                <tr>
+                    <td><code>files/</code></td>
+                    <td>Main folder for templates and content files</td>
+                    <td>✅ Yes</td>
+                </tr>
+                <tr>
+                    <td><code>files/letter.txt</code></td>
+                    <td>Main email template file (.txt or .html)</td>
+                    <td>✅ Yes</td>
+                </tr>
+                <tr>
+                    <td><code>files/list.txt</code></td>
+                    <td>Recipient email list (one per line)</td>
+                    <td>✅ Yes</td>
+                </tr>
+                <tr>
+                    <td><code>config/</code></td>
+                    <td>Configuration folder</td>
+                    <td>✅ Yes</td>
+                </tr>
+                <tr>
+                    <td><code>config/setup.json</code></td>
+                    <td>Main configuration file</td>
+                    <td>✅ Yes</td>
+                </tr>
+                <tr>
+                    <td><code>config/smtp.txt</code></td>
+                    <td>SMTP server configurations</td>
+                    <td>✅ Yes</td>
+                </tr>
+                <tr>
+                    <td><code>certificates/</code></td>
+                    <td>S/MIME certificate files (.p12)</td>
+                    <td>❌ No</td>
+                </tr>
+                <tr>
+                    <td><code>files/logo.png</code></td>
+                    <td>Default logo file</td>
+                    <td>❌ No</td>
+                </tr>
+                <tr>
+                    <td><code>files/attachment.html</code></td>
+                    <td>HTML template for attachments</td>
+                    <td>❌ No</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ SMTP Configuration</h2>
+            <div class="note">
+                <p>SMTP servers are configured in <code>config/smtp.txt</code>. Each line represents one SMTP server configuration.</p>
+            </div>
+
+            <h3>SMTP Configuration Formats</h3>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Format</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>Standard SMTP</td>
+                    <td><code>host|port|user|pass|fromemail</code></td>
+                    <td><code>smtp.gmail.com|587|user@gmail.com|password|user@gmail.com</code></td>
+                </tr>
+                <tr>
+                    <td>OWA (Outlook Web App)</td>
+                    <td><code>host||user|pass|fromemail</code></td>
+                    <td><code>outlook.office365.com||user@company.com|password|user@company.com</code></td>
+                </tr>
+                <tr>
+                    <td>Admin Port 25</td>
+                    <td><code>host|port|||fromemail</code></td>
+                    <td><code>mail.server.com|25|||admin@server.com</code></td>
+                </tr>
+            </table>
+
+            <h3>Common SMTP Ports</h3>
+            <table>
+                <tr>
+                    <th>Port</th>
+                    <th>Protocol</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td>SMTP</td>
+                    <td>Standard SMTP port (often blocked by ISPs)</td>
+                </tr>
+                <tr>
+                    <td>465</td>
+                    <td>SMTPS</td>
+                    <td>SMTP over SSL (secure)</td>
+                </tr>
+                <tr>
+                    <td>587</td>
+                    <td>Submission</td>
+                    <td>SMTP with STARTTLS (recommended)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>🎯 How the Application Works</h2>
+            <div class="note">
+                <p>Blue Node Mailer v8 is built on Node.js and provides a comprehensive email sending solution with advanced features.</p>
+            </div>
+
+            <h3>Core Application Flow</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>1️⃣ Initialization</h4>
+                    <ul>
+                        <li>License validation</li>
+                        <li>Configuration loading</li>
+                        <li>Dependency checks</li>
+                        <li>Menu system startup</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>2️⃣ Email Processing</h4>
+                    <ul>
+                        <li>Template parsing with tag replacement</li>
+                        <li>Recipient list processing</li>
+                        <li>Attachment generation</li>
+                        <li>S/MIME signing (if enabled)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>3️⃣ Sending Methods</h4>
+                    <ul>
+                        <li>SMTP with proxy support</li>
+                        <li>OWA (Outlook Web App)</li>
+                        <li>Microsoft Graph API</li>
+                        <li>Automatic retry mechanism</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>4️⃣ Advanced Features</h4>
+                    <ul>
+                        <li>AI content generation</li>
+                        <li>Real-time email validation</li>
+                        <li>Project packaging & sharing</li>
+                        <li>Cloudflare integration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="installation">
+            <h2>🛠️ Installation & Setup</h2>
+            <div class="note success">
+                <p><strong>Easy Installation:</strong> Use the included installer.bat file for automatic setup!</p>
+            </div>
+
+            <h3>🚀 Automatic Installation (Recommended)</h3>
+            <ol>
+                <li><strong>Extract the application files</strong> to your desired directory</li>
+                <li><strong>Right-click on installer.bat</strong> and select "Run as Administrator"</li>
+                <li><strong>Wait for installation</strong> - it will automatically install:
+                    <ul>
+                        <li>Chocolatey Package Manager</li>
+                        <li>Node.js and npm</li>
+                        <li>Python (for some dependencies)</li>
+                        <li>QPDF (for PDF password protection)</li>
+                        <li>7-Zip (for project packaging)</li>
+                        <li>wkhtmltopdf (for high-quality PDF generation)</li>
+                        <li>All Node.js project dependencies</li>
+                    </ul>
+                </li>
+                <li><strong>Configure your license</strong> in license.ini</li>
+                <li><strong>Add SMTP servers</strong> to config/smtp.txt</li>
+                <li><strong>Create email templates</strong> in files/letter.txt</li>
+                <li><strong>Add recipient list</strong> to files/list.txt</li>
+                <li><strong>Run the application:</strong> <code>node main.js</code></li>
+            </ol>
+
+            <h3>⚙️ Manual Installation (Advanced Users)</h3>
+            <ol>
+                <li><strong>Install Node.js 16+</strong> from nodejs.org</li>
+                <li><strong>Install dependencies:</strong> <code>npm install</code></li>
+                <li><strong>Install wkhtmltopdf</strong> for PDF generation</li>
+                <li><strong>Install 7-Zip</strong> for project manager functionality</li>
+                <li><strong>Follow configuration steps above</strong></li>
+            </ol>
+        </div>
+
+        <div class="section" id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+            <div class="note error">
+                <p><strong>Common Issues and Solutions</strong></p>
+            </div>
+
+            <h3>Connection Issues</h3>
+            <table>
+                <tr>
+                    <th>Issue</th>
+                    <th>Cause</th>
+                    <th>Solution</th>
+                </tr>
+                <tr>
+                    <td>SMTP Connection Failed</td>
+                    <td>Wrong server details or blocked port</td>
+                    <td>Verify SMTP settings, try port 587 or 465</td>
+                </tr>
+                <tr>
+                    <td>Proxy Connection Failed</td>
+                    <td>Invalid proxy credentials or server down</td>
+                    <td>Check proxy details, test with another server</td>
+                </tr>
+                <tr>
+                    <td>[P] Not Showing</td>
+                    <td>Proxy not properly configured</td>
+                    <td>Ensure proxy.enabled = "on" and valid credentials</td>
+                </tr>
+            </table>
+
+            <h3>Configuration Issues</h3>
+            <table>
+                <tr>
+                    <th>Issue</th>
+                    <th>Cause</th>
+                    <th>Solution</th>
+                </tr>
+                <tr>
+                    <td>Tags Not Replacing</td>
+                    <td>Incorrect tag syntax or file encoding</td>
+                    <td>Check tag spelling, ensure UTF-8 encoding</td>
+                </tr>
+                <tr>
+                    <td>Attachments Not Working</td>
+                    <td>Missing files or wrong paths</td>
+                    <td>Verify file paths relative to files/ folder</td>
+                </tr>
+                <tr>
+                    <td>S/MIME Not Signing</td>
+                    <td>Certificate issues or wrong password</td>
+                    <td>Check certificate format (.p12) and password</td>
+                </tr>
+            </table>
+
+            <div class="note">
+                <strong>Getting Help:</strong>
+                <ul>
+                    <li>Check console output for detailed error messages</li>
+                    <li>Verify all file paths and permissions</li>
+                    <li>Test with minimal configuration first</li>
+                    <li>Contact support via Telegram channels listed above</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="support">
+            <h2>📞 Support & Updates</h2>
+            <div class="note success">
+                <p>Blue Node Mailer v8 is actively maintained and regularly updated with new features and improvements.</p>
+            </div>
+
+            <h3>Support Channels</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🤖 Bot Support</h4>
+                    <ul>
+                        <li><a href="https://t.me/bluetools_bot">@bluetools_bot</a></li>
+                        <li>Automated assistance</li>
+                        <li>Quick responses</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>👤 Owner Direct</h4>
+                    <ul>
+                        <li><a href="https://t.me/microsoftedged">@microsoftedged</a></li>
+                        <li>Direct developer contact</li>
+                        <li>Technical issues</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🛠️ Community Support</h4>
+                    <ul>
+                        <li><a href="https://t.me/BLUE_SUPPORTx">@BLUE_SUPPORTx</a></li>
+                        <li>Community help</li>
+                        <li>User discussions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Update Features</h3>
+            <ul>
+                <li>✅ Automatic license validation</li>
+                <li>🚀 Regular feature enhancements</li>
+                <li>🔒 Security updates and patches</li>
+                <li>📧 New email sending methods</li>
+                <li>🔗 Enhanced proxy support</li>
+                <li>🤖 Improved AI capabilities</li>
+            </ul>
+
+            <div class="note warning">
+                <strong>License Information:</strong>
+                <ul>
+                    <li>Valid license required for operation</li>
+                    <li>License status displayed in main menu</li>
+                    <li>Contact support for license renewal</li>
+                    <li>Enterprise licenses available for bulk usage</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active state to navigation links based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = 'var(--gray-600)';
+                link.style.background = 'transparent';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--primary)';
+                    link.style.background = 'var(--primary-light)';
+                }
+            });
+        });
+
+        // Copy code blocks to clipboard
+        document.querySelectorAll('code').forEach(code => {
+            code.addEventListener('click', function() {
+                navigator.clipboard.writeText(this.textContent).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'Copied!';
+                    this.style.background = 'var(--success)';
+                    this.style.color = 'white';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = '';
+                        this.style.color = '';
+                    }, 1000);
+                });
+            });
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

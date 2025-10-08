@@ -1,0 +1,1 @@
+email-smtp.us-east-1.amazonaws.com|587|AKIASXFQ2SFJ3EXASMKQ|BOyzbdPuZJD42eCpQnVYrTrNg0m7n3vqcWTD7Vy6JnRe|bellaq@al-tec.com
